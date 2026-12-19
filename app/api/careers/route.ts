@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { notify } from '@/lib/mailer';
 import { requireFields, validateEmail } from '@/lib/validation';
 
-const maxResumeSize = 5 * 1024 * 1024;
+const maxResumeSize = 4 * 1024 * 1024;
 const allowedResumeTypes = new Set([
   'application/pdf',
   'application/msword',
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
 
     if (resume instanceof File && resume.size > 0) {
       if (resume.size > maxResumeSize) {
-        return NextResponse.json({ message: 'Resume file must be 5 MB or smaller.' }, { status: 422 });
+        return NextResponse.json({ message: 'Resume file must be 4 MB or smaller.' }, { status: 422 });
       }
 
       if (!allowedResumeTypes.has(resume.type)) {
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     );
 
     return NextResponse.json({ message: 'Application received.' }, { status: 201 });
-  } catch (error) {
-    return NextResponse.json({ message: error instanceof Error ? error.message : 'Unable to submit application.' }, { status: 500 });
+  } catch {
+    return NextResponse.json({ message: 'Unable to submit application.' }, { status: 500 });
   }
 }

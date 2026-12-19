@@ -37,8 +37,49 @@ function textMessage(intro: string, fields: FieldMap) {
 }
 
 export async function notify(subject: string, fields: FieldMap, intro: string, attachments: MailAttachment[] = []) {
+  await sendWebsiteMail({
+    subject,
+    text: textMessage(intro, fields),
+    html: htmlMessage(subject, intro, fields),
+    attachments,
+  });
+}
+
+export async function sendEnquiryEmail(enquiry: {
+  name: string;
+  phone: string;
+  service: string;
+  location: string;
+  details: string;
+}) {
+  const paragraphs = [
+    'Hi Jay-Khar Construction,',
+    "I'd like to enquire about your services through your website.",
+    [
+      'Enquiry details',
+      'Service: ' + enquiry.service,
+      ...(enquiry.location ? ['Project location: ' + enquiry.location] : []),
+    ].join('\n'),
+    ...(enquiry.details ? ['Additional details\n' + enquiry.details] : []),
+    'Please let me know how we can get started.',
+    ['Thank you,', enquiry.name, 'Phone: ' + enquiry.phone].join('\n'),
+  ];
+
+  await sendWebsiteMail({
+    subject: 'New Contact Enquiry',
+    text: paragraphs.join('\n\n'),
+    html: paragraphs.map(paragraph => '<p>' + escapeHtml(paragraph).replaceAll('\n', '<br>') + '</p>').join('\n'),
+  });
+}
+
+async function sendWebsiteMail(message: {
+  subject: string;
+  text: string;
+  html: string;
+  attachments?: MailAttachment[];
+}) {
   if (process.env.MAIL_ENABLED !== 'true') {
-    return;
+    throw new Error('Email is currently unavailable. Please contact us via WhatsApp.');
   }
 
   const host = process.env.SMTP_HOST;
@@ -60,11 +101,8 @@ export async function notify(subject: string, fields: FieldMap, intro: string, a
   });
 
   await transporter.sendMail({
+    ...message,
     to,
     from: `Jay-Khar Website <${from}>`,
-    subject,
-    text: textMessage(intro, fields),
-    html: htmlMessage(subject, intro, fields),
-    attachments,
   });
 }
