@@ -1,73 +1,24 @@
+import { featuredProjects } from "@/config/portfolio";
+
 export function Hero() {
   return (
     <>
       <section id={"home"} className={"full hero"} data-dark={""}>
-        <div className={"slides"} id={"slides"}>
-          <div
-            className={"slide on"}
-            data-title={"Courtyard Residence"}
-            data-loc={"Residential · Marthandam"}
-          >
+        <div className="slides" id="slides" aria-hidden="true">
+          {featuredProjects.map((project, index) => (
             <div
-              className={"img"}
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1920&q=80'),linear-gradient(120deg,#141A33,#3A4681 70%,#5A67A8)",
-              }}
-            ></div>
-          </div>
-          <div
-            className={"slide"}
-            data-title={"Commercial Complex"}
-            data-loc={"Commercial · Nagercoil"}
-          >
-            <div
-              className={"img"}
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80'),linear-gradient(120deg,#0D1226,#2F3A6E 60%,#4B58A0)",
-              }}
-            ></div>
-          </div>
-          <div
-            className={"slide"}
-            data-title={"Contemporary Villa"}
-            data-loc={"Residential · Kanniyakumari"}
-          >
-            <div
-              className={"img"}
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80'),linear-gradient(120deg,#141A33,#4B58A0 65%,#7A86C4)",
-              }}
-            ></div>
-          </div>
-          <div
-            className={"slide"}
-            data-title={"Living & Dining Interior"}
-            data-loc={"Interior · Kuzhithurai"}
-          >
-            <div
-              className={"img"}
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1920&q=80'),linear-gradient(120deg,#1B1F2E,#3A4681 55%,#6370B4)",
-              }}
-            ></div>
-          </div>
-          <div
-            className={"slide"}
-            data-title={"Church"}
-            data-loc={"Church · Marthandam"}
-          >
-            <div
-              className={"img"}
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1495582630316-0b481a069ce3?auto=format&fit=crop&w=1920&q=80'),linear-gradient(120deg,#0D1226,#3A4681 60%,#5A67A8)",
-              }}
-            ></div>
-          </div>
+              key={project.title}
+              className={index === 0 ? "slide on" : "slide"}
+              data-title={project.title}
+              data-category={project.category}
+              data-image={project.image}
+            >
+              <div
+                className="img"
+                style={index === 0 ? { backgroundImage: 'url("' + project.image + '")' } : undefined}
+              />
+            </div>
+          ))}
         </div>
         <div className={"hero-shade"}></div>
         <div className={"hero-gridlines"}></div>
@@ -110,11 +61,9 @@ export function Hero() {
               <span>CONTRACTOR</span>
             </div>
             <div className={"slide-info reveal d4"}>
-              <span className={"sample-tag"}>
-                Sample photos · replace with your projects
-              </span>
-              <div className={"slide-cap"} id={"slideCap"}>
-                Courtyard Residence<small>Residential · Marthandam</small>
+              <div className="slide-cap" id="slideCap">
+                {featuredProjects[0].title}
+                <small>{featuredProjects[0].category}</small>
               </div>
               <div className={"slide-ctrl"}>
                 <button
@@ -133,7 +82,7 @@ export function Hero() {
                 </button>
                 <div className={"bars"} id={"bars"}></div>
                 <span className={"slide-count"} id={"slideCount"}>
-                  01 / 05
+                  01 / {String(featuredProjects.length).padStart(2, "0")}
                 </span>
                 <button
                   className={"s-arrow"}

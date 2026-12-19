@@ -158,8 +158,17 @@ export function mountHomeInteractions(root) {
   let cur = 0,
     timer;
   const pad = (n) => String(n).padStart(2, "0");
+  function loadSlide(slide) {
+    const layer = slide.querySelector(".img");
+    if (!layer.style.backgroundImage) {
+      layer.style.backgroundImage = 'url("' + slide.dataset.image + '")';
+    }
+  }
   function go(n) {
     cur = (n + slides.length) % slides.length;
+    const slide = slides[cur];
+    loadSlide(slide);
+    loadSlide(slides[(cur + 1) % slides.length]);
     slides.forEach((s, i) => s.classList.toggle("on", i === cur));
     [...bars.children].forEach((b, i) => {
       b.classList.remove("on");
@@ -167,8 +176,9 @@ export function mountHomeInteractions(root) {
       void b.offsetWidth;
       if (i === cur) b.classList.add("on");
     });
-    const s = slides[cur];
-    cap.innerHTML = s.dataset.title + "<small>" + s.dataset.loc + "</small>";
+    const category = document.createElement("small");
+    category.textContent = slide.dataset.category;
+    cap.replaceChildren(slide.dataset.title, category);
     cnt.textContent = pad(cur + 1) + " / " + pad(slides.length);
     clearTimeout(timer);
     timer = setTimeout(() => go(cur + 1), SLIDE_MS);
@@ -580,29 +590,24 @@ export function mountHomeInteractions(root) {
     lbBusy = false;
   let opening = false;
   let openingCancelled = false;
+  let projectFilter = "all";
   function photosOf(card) {
-    const bg = card.querySelector(".ph").style.background,
-      gi = bg.indexOf("linear-gradient");
-    const fallback =
-      gi >= 0 ? bg.slice(gi) : "linear-gradient(160deg,#3A4681,#141A33)";
-    const list = card.dataset.photos
-      ? card.dataset.photos
-          .split(",")
-          .map((x) => x.trim())
-          .filter(Boolean)
-      : [(bg.match(/url\(["']?([^"')]+)["']?\)/) || [])[1]]
-          .filter(Boolean)
-          .map((u) => u.replace("w=900", "w=2000"));
-    return { list, fallback };
+    const list = card.dataset.photos.split(",");
+    return projectFilter === "interior" && card.dataset.interiorFrom
+      ? list.slice(Number(card.dataset.interiorFrom) - 1)
+      : list;
   }
   // load the current photo; resolves with the element that is showing (photo or placeholder)
   function lbLoad() {
-    const card = lbList[lbP],
-      { list, fallback } = photosOf(card);
-    lbI = (lbI + list.length) % Math.max(list.length, 1);
+    const card = lbList[lbP];
+    const allPhotos = card.dataset.photos.split(",");
+    const list = photosOf(card);
+    const title = card.querySelector("h3").textContent;
+    lbI = (lbI + list.length) % list.length;
     element("lbTag").textContent = card.querySelector(".tag").textContent;
-    element("lbTitle").textContent = card.querySelector("h3").textContent;
-    element("lbLoc").textContent = card.querySelector(".loc").textContent;
+    element("lbTitle").textContent = title;
+    element("lbLoc").textContent = "";
+    lbImg.alt = title + " — image " + (allPhotos.indexOf(list[lbI]) + 1);
     element("lbCount").textContent =
       (list.length > 1
         ? "Photo " + (lbI + 1) + " / " + list.length + "  ·  "
@@ -611,19 +616,26 @@ export function mountHomeInteractions(root) {
       (lbP + 1) +
       " / " +
       lbList.length;
-    lbThumbs.innerHTML = "";
-    if (list.length > 1)
+    lbThumbs.replaceChildren();
+    if (list.length > 1) {
       list.forEach((src, i) => {
         const b = document.createElement("button");
-        b.style.backgroundImage = 'url("' + src + '"),' + fallback;
+        b.style.backgroundImage = 'url("' + src.replace(/\.webp$/, "-thumb.webp") + '")';
         b.className = i === lbI ? "on" : "";
-        b.setAttribute("aria-label", "Photo " + (i + 1));
+        b.setAttribute("aria-label", "Show photo " + (i + 1));
+        b.setAttribute("aria-pressed", String(i === lbI));
         b.onclick = () => {
+          if (lbBusy) return;
           lbI = i;
           lbSwap();
         };
         lbThumbs.appendChild(b);
       });
+      const selected = lbThumbs.children[lbI];
+      lbThumbs.scrollLeft += selected.getBoundingClientRect().left
+        - lbThumbs.getBoundingClientRect().left
+        - (lbThumbs.clientWidth - selected.offsetWidth) / 2;
+    }
     return new Promise((res) => {
       let timeout;
       const finish = (element) => {
@@ -634,7 +646,6 @@ export function mountHomeInteractions(root) {
       };
       const showPh = () => {
         lbImg.style.display = "none";
-        lbPh.style.background = fallback;
         lbPh.classList.add("show");
         finish(lbPh);
       };
@@ -760,6 +771,7 @@ export function mountHomeInteractions(root) {
     }, 350);
   }
   async function lbSwap() {
+    lbBusy = true;
     const el = shown();
     el.style.opacity = "0";
     await new Promise((r) => setTimeout(r, 180));
@@ -767,15 +779,16 @@ export function mountHomeInteractions(root) {
     lbImg.style.opacity = "";
     lbPh.style.opacity = "";
     n.style.opacity = "1";
+    lbBusy = false;
   }
   function lbStep(d) {
     if (lbBusy) return;
-    const n = photosOf(lbList[lbP]).list.length;
+    const n = photosOf(lbList[lbP]).length;
     if (n > 1 && lbI + d >= 0 && lbI + d < n) {
       lbI += d;
     } else {
       lbP = (lbP + d + lbList.length) % lbList.length;
-      lbI = d < 0 ? photosOf(lbList[lbP]).list.length - 1 : 0;
+      lbI = d < 0 ? photosOf(lbList[lbP]).length - 1 : 0;
     }
     lbSwap();
   }
@@ -807,19 +820,29 @@ export function mountHomeInteractions(root) {
 
   // Project filter
   element("filters").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
+    const b = e.target.closest("button[data-f]");
     if (!b) return;
+    projectFilter = b.dataset.f;
     root
       .querySelectorAll("#filters button")
-      .forEach((x) => x.classList.toggle("on", x === b));
+      .forEach((x) => {
+        x.classList.toggle("on", x === b);
+        x.setAttribute("aria-pressed", String(x === b));
+      });
     root
       .querySelectorAll(".proj")
-      .forEach((p) =>
-        p.classList.toggle(
-          "hide",
-          b.dataset.f !== "all" && p.dataset.cat !== b.dataset.f,
-        ),
-      );
+      .forEach((card) => {
+        const visible = projectFilter === "all" || card.dataset.cat.split(" ").includes(projectFilter);
+        card.classList.toggle("hide", !visible);
+        if (!visible) return;
+        const image = card.querySelector(".ph img");
+        const cover = projectFilter === "interior" && image.dataset.interiorCover
+          ? image.dataset.interiorCover
+          : image.dataset.cover;
+        if (image.getAttribute("src") !== cover) image.setAttribute("src", cover);
+        const count = photosOf(card).length;
+        card.querySelector(".loc").textContent = count + (count === 1 ? " image" : " images");
+      });
   });
 
   // FAQ accordion

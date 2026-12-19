@@ -109,7 +109,7 @@ export function HomeFooter() {
               rights reserved.
             </span>
             <span>
-              Builders with Professional Touch · Sample photos: Unsplash
+              Builders with Professional Touch
             </span>
           </div>
         </div>
