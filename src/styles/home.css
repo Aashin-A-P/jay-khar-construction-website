@@ -770,7 +770,6 @@
   letter-spacing: -0.06em;
   margin: 30px 0 0;
   padding: 0 0.08em;
-  /* Photo inside the numbers (sample) – replace with url('images/about-36.jpg') */
   background:
     url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80")
       center/cover,
@@ -819,30 +818,6 @@
   height: 220px;
   opacity: 0.5;
   pointer-events: none;
-}
-.construction-home .vm {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 70px;
-  position: relative;
-  z-index: 1;
-}
-.construction-home .vm div {
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  border-top: 3px solid var(--brand);
-  background: #fff;
-}
-.construction-home .vm h4 {
-  font-size: 1.05rem;
-  margin-bottom: 8px;
-}
-.construction-home .vm p {
-  font-size: 0.93rem;
-  margin: 0;
-  color: var(--muted);
 }
 .construction-home .stats {
   display: grid;
@@ -995,9 +970,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.construction-home.lock {
-  overflow: hidden;
 }
 
 /* ---------- Services ---------- */
@@ -1885,17 +1857,10 @@
   .construction-home section {
     padding: 90px 0;
   }
-  .construction-home .hero-grid,
-  .construction-home .about-grid,
   .construction-home .why-grid,
   .construction-home .career-grid,
   .construction-home .contact-grid {
     grid-template-columns: 1fr;
-  }
-  .construction-home .hero-visual {
-    max-width: 340px;
-    margin: 0 auto;
-    order: -1;
   }
   .construction-home .stats {
     grid-template-columns: 1fr 1fr;
@@ -2190,9 +2155,6 @@
 .construction-home .lb.anim .lb-thumbs,
 .construction-home .lb.anim .lb-prev,
 .construction-home .lb.anim .lb-next {
-  opacity: 0;
-}
-.construction-home .lb-img.fade {
   opacity: 0;
 }
 .construction-home .lb-prev,

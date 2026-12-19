@@ -11,7 +11,7 @@ The Jay-Khar Construction website is a single-page Next.js app with project, car
 | `src/components/forms` | Contact and resume forms |
 | `src/components/site` | Navigation, footer, and page interactions |
 | `src/styles` | Global styles and styles from the homepage design |
-| `src/server` | SMTP mailer, input validation, and project catalog |
+| `src/server` | SMTP mailer and input validation |
 | `public` | Favicons and public static files |
 
 ## Stack
@@ -20,7 +20,7 @@ The Jay-Khar Construction website is a single-page Next.js app with project, car
 - Styling: CSS
 - Serverless API: Next.js route handlers under `/api`
 - Email: Nodemailer SMTP
-- Storage: Static project data and email-only submissions, no database
+- Submissions: Email delivery without a database
 
 ## Local Setup
 
