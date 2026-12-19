@@ -1,60 +1,28 @@
 import { NextResponse } from 'next/server';
+import { careerFieldLimits, maxResumeBytes } from '@/config/form-limits';
 import { notify } from '@/server/email/mailer';
-import { requireFields, validateEmail } from '@/server/validation';
+import { readResume } from '@/server/resume';
+import { readFields, readSubmissionBody, SubmissionError, validateEmail } from '@/server/validation';
 
-const maxResumeSize = 4 * 1024 * 1024;
-const allowedResumeTypes = new Set([
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-]);
-
-function formDataToObject(formData: FormData) {
-  const data: Record<string, unknown> = {};
-
-  formData.forEach((value, key) => {
-    if (!(value instanceof File)) {
-      data[key] = value;
-    }
-  });
-
-  return data;
-}
+const maxApplicationBodyBytes = maxResumeBytes + 64 * 1024;
 
 export async function POST(request: Request) {
   try {
-    const formData = await request.formData();
-    const data = formDataToObject(formData);
-    const resume = formData.get('resume');
-    const missing = requireFields(data, ['name', 'phone', 'email']);
-
-    if (missing) {
-      return NextResponse.json({ message: missing }, { status: 422 });
+    const contentType = request.headers.get('content-type') ?? '';
+    if (contentType.split(';')[0].trim().toLowerCase() !== 'multipart/form-data') {
+      throw new SubmissionError('Submit the resume through the upload form.', 415);
     }
 
-    if (!validateEmail(data.email)) {
-      return NextResponse.json({ message: 'A valid email address is required.' }, { status: 422 });
+    const body = await readSubmissionBody(request, maxApplicationBodyBytes);
+    let formData: FormData;
+    try {
+      formData = await new Response(body, { headers: { 'Content-Type': contentType } }).formData();
+    } catch {
+      throw new SubmissionError('Invalid resume submission.', 400);
     }
-
-    const attachments = [];
-    let resumeLabel = 'Not provided';
-
-    if (resume instanceof File && resume.size > 0) {
-      if (resume.size > maxResumeSize) {
-        return NextResponse.json({ message: 'Resume file must be 4 MB or smaller.' }, { status: 422 });
-      }
-
-      if (!allowedResumeTypes.has(resume.type)) {
-        return NextResponse.json({ message: 'Resume must be a PDF, DOC, or DOCX file.' }, { status: 422 });
-      }
-
-      attachments.push({
-        filename: resume.name,
-        content: Buffer.from(await resume.arrayBuffer()),
-        contentType: resume.type,
-      });
-      resumeLabel = resume.name;
-    }
+    const data = readFields(field => formData.get(field), careerFieldLimits, ['name', 'phone', 'email']);
+    if (!validateEmail(data.email)) throw new SubmissionError('A valid email address is required.');
+    const resume = await readResume(formData.get('resume'));
 
     await notify(
       'New Career Application',
@@ -67,14 +35,17 @@ export async function POST(request: Request) {
         Experience: data.experience_years,
         Address: data.address,
         Message: data.message,
-        Resume: resumeLabel,
+        Resume: resume.filename,
       },
       'A candidate submitted a new career application through the website careers form.',
-      attachments,
+      [resume],
     );
 
     return NextResponse.json({ message: 'Application received.' }, { status: 201 });
-  } catch {
+  } catch (error) {
+    if (error instanceof SubmissionError) {
+      return NextResponse.json({ message: error.message }, { status: error.status });
+    }
     return NextResponse.json({ message: 'Unable to submit application.' }, { status: 500 });
   }
 }

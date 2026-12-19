@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/forms/ContactForm";
+import { contactFieldLimits } from "@/config/form-limits";
 
 export function Contact() {
   return (
@@ -293,6 +294,7 @@ export function Contact() {
                   <input
                     id={"n"}
                     name="name"
+                    maxLength={contactFieldLimits.name}
                     required
                     placeholder={"Your name"}
                   />
@@ -303,6 +305,7 @@ export function Contact() {
                     id={"p"}
                     name="phone"
                     type={"tel"}
+                    maxLength={contactFieldLimits.phone}
                     required
                     placeholder={"+91"}
                   />
@@ -323,7 +326,7 @@ export function Contact() {
                 </div>
                 <div className={"field"}>
                   <label htmlFor={"l"}>Project Location</label>
-                  <input id={"l"} name="location" placeholder={"Town / area"} />
+                  <input id="l" name="location" maxLength={contactFieldLimits.location} placeholder="Town / area" />
                 </div>
               </div>
               <div className={"field"}>
@@ -331,6 +334,7 @@ export function Contact() {
                 <textarea
                   id={"m"}
                   name="message"
+                  maxLength={contactFieldLimits.message}
                   placeholder={"Plot size, building type, budget, timeline…"}
                 ></textarea>
               </div>

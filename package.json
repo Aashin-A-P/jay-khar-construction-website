@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@vercel/speed-insights": "^2.1.1",
+    "file-type": "^22.4.0",
     "next": "^16.5.3",
     "nodemailer": "^10.6.8",
     "react": "^19.0.0",

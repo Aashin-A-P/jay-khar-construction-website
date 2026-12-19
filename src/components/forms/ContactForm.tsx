@@ -56,11 +56,14 @@ export function ContactForm({ children }: { children: ReactNode }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(enquiry),
       });
-      setStatus(
-        response.ok
-          ? "Enquiry sent."
-          : "Email is unavailable. Please try WhatsApp.",
-      );
+      if (response.ok) {
+        setStatus("Enquiry sent.");
+      } else if (response.status >= 400 && response.status < 500) {
+        const error = await response.json().catch(() => null);
+        setStatus(error?.message ?? "Please check your enquiry details and try again.");
+      } else {
+        setStatus("Email is unavailable. Please try WhatsApp.");
+      }
     } catch {
       setStatus("Connection failed. Please try again.");
     } finally {

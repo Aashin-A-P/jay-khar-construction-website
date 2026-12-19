@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-
-const maxResumeBytes = 4 * 1024 * 1024;
+import { careerFieldLimits, maxResumeBytes } from "@/config/form-limits";
 
 export function CareerApplication({ children }: { children: ReactNode }) {
   const [expanded, setExpanded] = useState(false);
@@ -65,21 +64,21 @@ export function CareerApplication({ children }: { children: ReactNode }) {
         <div className="row">
           <div className="field">
             <label htmlFor="applicant-name">Full name</label>
-            <input id="applicant-name" name="name" autoComplete="name" required />
+            <input id="applicant-name" name="name" autoComplete="name" maxLength={careerFieldLimits.name} required />
           </div>
           <div className="field">
             <label htmlFor="applicant-phone">Phone</label>
-            <input id="applicant-phone" name="phone" type="tel" autoComplete="tel" required />
+            <input id="applicant-phone" name="phone" type="tel" autoComplete="tel" maxLength={careerFieldLimits.phone} required />
           </div>
         </div>
         <div className="row">
           <div className="field">
             <label htmlFor="applicant-email">Email</label>
-            <input id="applicant-email" name="email" type="email" autoComplete="email" required />
+            <input id="applicant-email" name="email" type="email" autoComplete="email" maxLength={careerFieldLimits.email} required />
           </div>
           <div className="field">
             <label htmlFor="applicant-role">Preferred role</label>
-            <input id="applicant-role" name="preferred_area" />
+            <input id="applicant-role" name="preferred_area" maxLength={careerFieldLimits.preferred_area} />
           </div>
         </div>
         <div className="field">
