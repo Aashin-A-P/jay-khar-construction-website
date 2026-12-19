@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 
-const whatsapp = "https://wa.me/919489960744"; // Temporary destination for testing the quote form.
+const whatsapp = "https://wa.me/919443370985";
 
 function readEnquiry(form: HTMLFormElement) {
   const fields = new FormData(form);
