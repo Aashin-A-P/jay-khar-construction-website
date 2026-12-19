@@ -12,7 +12,7 @@ The Jay-Khar Construction website is a single-page Next.js app with project, car
 | `src/components/site` | Navigation, footer, and page interactions |
 | `src/styles` | Global styles and styles from the homepage design |
 | `src/server` | SMTP mailer, input validation, and project catalog |
-| `public` | Logos, favicons, and existing project images |
+| `public` | Favicons and public static files |
 
 ## Stack
 
