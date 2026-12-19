@@ -1,12 +1,23 @@
 # Jay-Khar Construction
 
-Vercel-native rebuild of the Jay-Khar Construction website.
+The Jay-Khar Construction website is a single-page Next.js app with project, careers, and contact sections.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `src/app` | Next.js pages, metadata, and API routes |
+| `src/components/sections` | Homepage sections |
+| `src/components/forms` | Contact and resume forms |
+| `src/components/site` | Navigation, footer, and page interactions |
+| `src/styles` | Global styles and styles from the homepage design |
+| `src/server` | SMTP mailer, input validation, and project catalog |
+| `public` | Logos, favicons, and existing project images |
 
 ## Stack
 
 - Frontend and backend: Next.js App Router, React, TypeScript
-- Styling: Tailwind CSS
-- Icons: Lucide React
+- Styling: CSS
 - Serverless API: Next.js route handlers under `/api`
 - Email: Nodemailer SMTP
 - Storage: Static project data and email-only submissions, no database

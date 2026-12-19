@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { notify, sendEnquiryEmail } from '@/lib/mailer';
-import { requireFields, validateEmail } from '@/lib/validation';
+import { notify, sendEnquiryEmail } from '@/server/email/mailer';
+import { requireFields, validateEmail } from '@/server/validation';
 
 export async function POST(request: Request) {
   try {

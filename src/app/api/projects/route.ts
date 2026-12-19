@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getProjects } from '@/lib/projects';
+import { getProjects } from '@/server/projects/catalog';
 
 export function GET() {
   return NextResponse.json(getProjects());

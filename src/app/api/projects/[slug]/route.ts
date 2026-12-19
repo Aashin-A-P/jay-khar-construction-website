@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getProject } from '@/lib/projects';
+import { getProject } from '@/server/projects/catalog';
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
