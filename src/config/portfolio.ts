@@ -27,14 +27,13 @@ export const portfolio: readonly Project[] = [
   { slug: "vedra-residence", title: "Vedra Residence", category: "residential", imageCount: 3 },
   { slug: "chandran-residence", title: "Chandran Residence", category: "residential", imageCount: 1 },
   { slug: "resalraj-residence", title: "Resalraj Residence", category: "residential", imageCount: 1 },
-  { slug: "novara", title: "Novara", category: "residential", imageCount: 1 },
-  { slug: "vasudha", title: "Vasudha", category: "residential", imageCount: 1 },
+  { slug: "novara", title: "Novara Residence", category: "residential", imageCount: 1 },
+  { slug: "vasudha", title: "Vasudha Residence", category: "residential", imageCount: 1 },
   { slug: "aanaikulam-church", title: "Aanaikulam Church", category: "church", imageCount: 1 },
-  { slug: "church-01", title: "Church 01", category: "church", imageCount: 1 },
   { slug: "karankadu-church", title: "Karankadu Church", category: "church", imageCount: 1 },
   { slug: "keezhkulam-church", title: "Keezhkulam Church", category: "church", imageCount: 1, interiorFrom: 1 },
   { slug: "kuzhithurai-lutheran-church", title: "Kuzhithurai Lutheran Church", category: "church", imageCount: 1 },
-  { slug: "legion-of-mary", title: "Legion of Mary", category: "church", imageCount: 1 },
+  { slug: "legion-of-mary", title: "Legion of Mary Church", category: "church", imageCount: 1 },
   { slug: "malayadi-lutheran-church", title: "Malayadi Lutheran Church", category: "church", imageCount: 1 },
   { slug: "mankuzhi-church", title: "Mankuzhi Church", category: "church", imageCount: 1 },
   { slug: "nalloor-church", title: "Nalloor Church", category: "church", imageCount: 1 },
@@ -54,7 +53,7 @@ export const featuredProjects = [
   { slug: "auditor-office", image: 1 },
   { slug: "bishops-house", image: 2 },
   { slug: "valliyur-church", image: 1 },
-  { slug: "vedra-residence", image: 1 },
+  { slug: "resalraj-residence", image: 1 },
 ].map(({ slug, image }) => {
   const project = portfolio.find(item => item.slug === slug);
   if (!project) throw new Error(`Missing featured project: ${slug}`);
