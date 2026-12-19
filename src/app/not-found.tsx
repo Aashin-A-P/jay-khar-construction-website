@@ -1,3 +1,4 @@
+import Link from "next/link";
 import "@/styles/home.css";
 
 export default function NotFoundPage() {
@@ -6,7 +7,7 @@ export default function NotFoundPage() {
       <section>
         <div className="container sec-head center">
           <h2>Page not found</h2>
-          <a className="btn btn-primary" href="/">Back to Jay-Khar Construction</a>
+          <Link className="btn btn-primary" href="/">Back to Jay-Khar Construction</Link>
         </div>
       </section>
     </main>

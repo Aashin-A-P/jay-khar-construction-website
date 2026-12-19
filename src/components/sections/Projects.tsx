@@ -7,7 +7,7 @@ export function Projects() {
             <div className={"sec-head"}>
               <span className={"eyebrow reveal"}>Our Projects</span>
               <h2 className={"reveal d1"}>
-                Work we're <span className={"hl"}>proud of</span>
+                Work we&apos;re <span className={"hl"}>proud of</span>
               </h2>
             </div>
             <div className={"filters reveal d2"} id={"filters"}>
@@ -544,6 +544,7 @@ export function ProjectViewer() {
               <path d={"M15 6l-6 6 6 6"} />
             </svg>
           </button>
+          {/* eslint-disable-next-line @next/next/no-img-element -- The viewer sets the image URL on demand. */}
           <img className={"lb-img"} id={"lbImg"} alt={""} />
           <div className={"lb-ph"} id={"lbPh"}>
             Photo coming soon

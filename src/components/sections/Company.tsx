@@ -141,7 +141,7 @@ export function Values() {
                 <circle cx={"12"} cy={"12"} r={"1.5"} />
               </svg>
               <p>
-                To transform our clients' dreams into thoughtfully designed,
+                To transform our clients&apos; dreams into thoughtfully designed,
                 quality-built spaces through professional expertise, efficient
                 management and a commitment to excellence.
               </p>

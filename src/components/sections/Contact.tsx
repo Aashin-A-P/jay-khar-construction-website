@@ -8,7 +8,7 @@ export function Contact() {
           <div className={"sec-head center"}>
             <span className={"eyebrow reveal"}>Contact Us</span>
             <h2 className={"reveal d1"}>
-              Let's build <span className={"hl"}>something great</span>
+              Let&apos;s build <span className={"hl"}>something great</span>
             </h2>
             <p className={"lead reveal d2"}>
               Tell us about your project and our team will get back to you
